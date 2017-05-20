@@ -62,6 +62,7 @@ public class AvaTaxTaxCalculator extends AvaTaxTaxCalculatorBase {
 
     public static final String PROPERTY_COMPANY_CODE = "companyCode";
     public static final String CUSTOMER_USAGE_TYPE = "customerUsageType";
+    public static final String BUSINESS_IDENTIFICATION_NUMBER = "businessIdentificationNumber";
     public static final String TAX_CODE = "taxCode";
     public static final String LOCATION_CODE = "locationCode";
     public static final String LOCATION_ADDRESS1 = "locationAddress1";
@@ -255,6 +256,8 @@ public class AvaTaxTaxCalculator extends AvaTaxTaxCalculatorBase {
 
         taxRequest.companyCode = PluginProperties.getValue(PROPERTY_COMPANY_CODE, companyCode, pluginProperties);
         taxRequest.entityUseCode = PluginProperties.findPluginPropertyValue(CUSTOMER_USAGE_TYPE, pluginProperties);
+        // Required for VAT
+        taxRequest.businessIdentificationNo = PluginProperties.findPluginPropertyValue(BUSINESS_IDENTIFICATION_NUMBER, pluginProperties);
 
         return taxRequest;
     }
